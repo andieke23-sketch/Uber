@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UBER BODA| Fast Green Rides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">UBER BODA</div>
+        <div class="nav-links">
+          <a href="#book">Book Ride</a>
+          <a href="#fleet">Fleet</a>
+          <a href="#about">About</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div>
+          <p class="pill">Reliable | Fast | Green</p>
+          <h1>Ride smarter across Nairobi with Uber Boda.</h1>
+          <p class="subtext">
+            Book a safe boda, tuk-tuk, or premium ride in seconds. Track your trip live and pay with MPesa, cash, or card.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="register.html">Create account</a>
+            <a class="btn btn-secondary" href="#book">Book now</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Live trip preview</h3>
+          <div class="map-placeholder">
+            <div class="map-dot start"></div>
+            <div class="map-dot end"></div>
+            <div class="route"></div>
+          </div>
+          <p>From Westlands to CBD in under 20 mins.</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="book" class="section">
+        <div class="section-heading">
+          <p class="pill">Booking</p>
+          <h2>Choose your ride in a few taps</h2>
+        </div>
+        <form id="bookingForm" class="booking-card">
+          <div class="grid two">
+            <label>
+              Departure
+              <input type="text" id="departure" placeholder="e.g. Westlands" required />
+            </label>
+            <label>
+              Destination
+              <input type="text" id="destination" placeholder="e.g. CBD" required />
+            </label>
+          </div>
+          <div class="grid three">
+            <label>
+              Ride type
+              <select id="rideType">
+                <option>Boda</option>
+                <option>Bike</option>
+                <option>Tuk-Tuk</option>
+                <option>Premium</option>
+              </select>
+            </label>
+            <label>
+              Request
+              <select id="requestType">
+                <option>Helmet</option>
+                <option>Extra luggage</option>
+                <option>Child seat</option>
+                <option>Quiet ride</option>
+              </select>
+            </label>
+            <label>
+              Payment
+              <select id="paymentMethod">
+                <option>MPesa</option>
+                <option>Cash</option>
+                <option>Card</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn btn-primary full" type="submit">Request ride</button>
+        </form>
+        <div id="bookingMessage" class="success-box"></div>
+      </section>
+
+      <section id="fleet" class="section">
+        <div class="section-heading">
+          <p class="pill">Fleet</p>
+          <h2>Real rides, real riders, real photos</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <img src="https://i.pinimg.com/1200x/36/08/ac/3608ac3b488aa9dbb3f55574d601a5ee.jpg" alt="Boda bike" />
+            <h3>City Boda</h3>
+            <p>Fast and affordable for short urban trips.</p>
+          </article>
+          <article class="card">
+            <img src="https://i.pinimg.com/1200x/e3/b8/16/e3b816418d6cd13a5f674e4b36df5d06.jpg" alt="Motorbike rider" />
+            <h3>Premium ride</h3>
+            <p>Comfort, helmets, and a smoother city ride.</p>
+          </article>
+          <article class="card">
+            <img src="https://i.pinimg.com/1200x/26/39/ea/2639ea461d09447462b9715ecd907e88.jpg" alt="Tuk tuk" />
+            <h3>Tuk-Tuk</h3>
+            <p>Ideal for group travel, luggage, and local routes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" class="section split">
+        <div>
+          <p class="pill">Live mapping</p>
+          <h2>Track every trip from pickup to arrival</h2>
+          <p>
+            Our live map interface gives riders and customers a clear view of the route, current location, and trip progress in real time.
+          </p>
+        </div>
+        <div class="map-panel">
+          <div id="liveMap" class="live-map"></div>
+          <div class="legend">
+            <span>● Pickup</span>
+            <span>● Dropoff</span>
+            <span>● Rider</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""></script>
+    <script src="script.js"></script>
+  </body>
+</html>

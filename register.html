@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Uber Boda</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <div class="auth-card">
+      <h1>Create account</h1>
+      <p>Join Uber Boda and book your first ride.</p>
+      <form id="registerForm">
+        <label>
+          Full name
+          <input type="text" id="fullName" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required />
+        </label>
+        <label>
+          Role
+          <select id="role">
+            <option>Client</option>
+            <option>Admin</option>
+          </select>
+        </label>
+        <label id="adminSecretGroup" class="secret-field">
+          Admin secret
+          <input type="password" id="adminSecret" placeholder="Enter secret001" />
+        </label>
+        <button class="btn btn-primary full" type="submit">Register</button>
+      </form>
+      <p class="switch-link">Already have an account? <a href="login.html">Login</a></p>
+      <div id="registerMessage" class="success-box"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
